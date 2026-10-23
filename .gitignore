@@ -1,0 +1,13 @@
+# Build output (APK/AAB files are attached to GitHub Releases instead)
+*.apk
+*.aab
+*.idsig
+build/
+app/build/
+.gradle/
+local.properties
+build.log
+
+# Signing keys never go in git
+*.jks
+*.keystore
