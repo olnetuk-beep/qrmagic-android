@@ -1,0 +1,32 @@
+QR MAGIC makes branded QR codes in seconds, and turns your contact details into a business card you can print or show on your phone.
+
+<b>QR codes</b>
+<ul>
+<li>11 types: website, text, email, phone, SMS, WhatsApp, WiFi, vCard contact, location, event and social profiles</li>
+<li>Your logo in the middle, custom colors and gradients, dot patterns, eye shapes and "Scan me" frames</li>
+<li>Download as PNG or JPG up to 4096 px, or as SVG for print</li>
+<li>Static QR codes are free with a free account</li>
+</ul>
+
+<b>Dynamic QR codes (Pro)</b>
+<ul>
+<li>Change where a printed code points, without reprinting it</li>
+<li>Scan analytics: scans over time, devices, operating systems, browsers and countries</li>
+</ul>
+
+<b>Business cards</b>
+<ul>
+<li>Templates for designs and occupations, front and back, with your logo and an optional QR code</li>
+<li>A full-year calendar on the back, with your country's public holidays</li>
+<li>Print-ready downloads at 300 or 600 dpi</li>
+</ul>
+
+<b>Digital business card</b>
+<ul>
+<li>Turn your card into a phone lock-screen wallpaper with a big QR code people can scan</li>
+<li>Show your card full-screen in one tap, even offline</li>
+</ul>
+
+Available in English, Spanish, French, German, Portuguese, Polish, Russian and Chinese.
+
+The app opens qrmagic.co.uk, so it always has the newest features. Business cards and wallpapers are made on your phone and are not uploaded. Privacy policy: https://qrmagic.co.uk/privacy
