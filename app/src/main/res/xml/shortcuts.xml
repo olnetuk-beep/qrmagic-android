@@ -1,6 +1,13 @@
-<shortcuts xmlns:android='http://schemas.android.com/apk/res/android'>
-    <shortcut android:shortcutId='shortcut0' android:enabled='true' android:icon='@drawable/shortcut_0' android:shortcutShortLabel='@string/shortcut_short_name_0' android:shortcutLongLabel='@string/shortcut_name_0'>
-        <intent android:action='android.intent.action.MAIN' android:targetPackage='uk.co.qrmagic.app' android:targetClass='uk.co.qrmagic.app.LauncherActivity' android:data='https://qrmagic.co.uk/business-card/show' />
-        <categories android:name='android.intent.category.LAUNCHER' />
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="scan" android:icon="@drawable/shortcut_0" android:shortcutShortLabel="@string/shortcut_scan">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="uk.co.qrmagic.app" android:targetClass="uk.co.qrmagic.app.HomeActivity">
+            <extra android:name="action" android:value="scan" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="make" android:icon="@drawable/shortcut_0" android:shortcutShortLabel="@string/shortcut_make">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="uk.co.qrmagic.app" android:targetClass="uk.co.qrmagic.app.CreateActivity"></intent>
+    </shortcut>
+    <shortcut android:shortcutId="card" android:icon="@drawable/shortcut_0" android:shortcutShortLabel="@string/shortcut_card">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="uk.co.qrmagic.app" android:targetClass="uk.co.qrmagic.app.MyCardActivity"></intent>
     </shortcut>
 </shortcuts>

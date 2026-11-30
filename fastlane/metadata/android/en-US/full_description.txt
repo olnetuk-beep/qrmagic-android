@@ -1,11 +1,22 @@
-QR MAGIC makes branded QR codes in seconds, and turns your contact details into a business card you can print or show on your phone.
+QR MAGIC scans and makes QR codes on your phone, and turns your contact details into a business card you can print or show.
+
+<b>In the app, no signal or account needed</b>
+<ul>
+<li>Scan QR codes with the camera, or from a picture or screenshot</li>
+<li>Make QR codes for websites, text, WiFi, contacts, phone numbers and email, then save or share them</li>
+<li>Show your card or QR code full-screen at full brightness</li>
+<li>History of recent codes, kept only on your phone</li>
+<li>Share text or a picture from another app to make or read a QR code</li>
+</ul>
+
+<b>Online tools from qrmagic.co.uk, inside the app</b>
 
 <b>QR codes</b>
 <ul>
 <li>11 types: website, text, email, phone, SMS, WhatsApp, WiFi, vCard contact, location, event and social profiles</li>
 <li>Your logo in the middle, custom colors and gradients, dot patterns, eye shapes and "Scan me" frames</li>
 <li>Download as PNG or JPG up to 4096 px, or as SVG for print</li>
-<li>Static QR codes are free with a free account</li>
+<li>Static QR codes on the website are free with a free account</li>
 </ul>
 
 <b>Dynamic QR codes (Pro)</b>
@@ -24,9 +35,8 @@ QR MAGIC makes branded QR codes in seconds, and turns your contact details into 
 <b>Digital business card</b>
 <ul>
 <li>Turn your card into a phone lock-screen wallpaper with a big QR code people can scan</li>
-<li>Show your card full-screen in one tap, even offline</li>
 </ul>
 
-Available in English, Spanish, French, German, Portuguese, Polish, Russian and Chinese.
+The website tools are available in English, Spanish, French, German, Portuguese, Polish, Russian and Chinese. The in-app screens are in English.
 
-The app opens qrmagic.co.uk, so it always has the newest features. Business cards and wallpapers are made on your phone and are not uploaded. Privacy policy: https://qrmagic.co.uk/privacy
+The in-app scanner and QR maker run on your phone; camera pictures are not uploaded. The camera is used only for scanning. Business cards and wallpapers are made on your phone and are not uploaded. Privacy policy: https://qrmagic.co.uk/privacy

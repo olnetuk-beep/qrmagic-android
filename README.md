@@ -1,11 +1,8 @@
 # QR MAGIC for Android
 
-The Android app for [qrmagic.co.uk](https://qrmagic.co.uk): a free QR code generator with logos, frames and scan
-tracking, plus a business card maker. The app is a Trusted Web Activity: it opens qrmagic.co.uk full-screen, so it
-always has the latest version of the site. On phones without Chrome (such as Huawei), it falls back to a built-in
-WebView.
-
-It is generated with [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) from `twa-manifest.json`.
+The Android app for [qrmagic.co.uk](https://qrmagic.co.uk). It has its own screens for scanning QR codes, making them
+offline, history and "My card", and opens the website's tools (logo and dynamic QR codes, business card maker) as a
+Trusted Web Activity, falling back to a built-in WebView on phones without Chrome.
 
 ## Install
 
@@ -14,15 +11,14 @@ Download the latest APK from [Releases](../../releases), or add this repository 
 
 ## Build
 
-Requirements: Node.js, plus the JDK 17 and Android SDK that Bubblewrap sets up (`~/.bubblewrap/config.json`).
+Requirements: JDK 17 or newer and the Android SDK (platform 36).
 
 ```bash
-npx @bubblewrap/cli@1.27.0 update    # after changing twa-manifest.json (bumps the version)
-npx @bubblewrap/cli@1.27.0 build     # asks for the signing key's passwords
+bash build-release.sh    # asks for the signing key's passwords
 ```
 
-`build` writes `app-release-signed.apk` (for sideloading, Huawei AppGallery and Obtainium) and
-`app-release-bundle.aab` (for Google Play).
+The project started from Bubblewrap but now contains hand-written screens. Do not run `bubblewrap update`: it would
+overwrite them. Raise `versionCode` in `app/build.gradle` for each release.
 
 The signing key is not in this repository. Keep it backed up: without it, the app can never be updated.
 
