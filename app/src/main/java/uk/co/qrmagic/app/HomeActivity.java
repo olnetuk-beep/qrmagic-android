@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.LinearLayout;
 
-import com.journeyapps.barcodescanner.ScanContract;
 import com.journeyapps.barcodescanner.ScanOptions;
 
 /** The app's start screen. */
@@ -48,7 +47,7 @@ public class HomeActivity extends Activity {
                 .setPrompt("Point the camera at a QR code")
                 .setBeepEnabled(false)
                 .setOrientationLocked(true);
-        startActivityForResult(new ScanContract().createIntent(this, options), SCAN);
+        startActivityForResult(options.createScanIntent(this), SCAN);
     }
 
     @Override
