@@ -32,6 +32,11 @@ QR MAGIC scans and makes QR codes on your phone, and turns your contact details 
 <li>Print-ready downloads at 300 or 600 dpi</li>
 </ul>
 
+<b>ID cards (paid plan)</b>
+<ul>
+<li>Make staff and member ID cards on qrmagic.co.uk</li>
+</ul>
+
 <b>Digital business card</b>
 <ul>
 <li>Turn your card into a phone lock-screen wallpaper with a big QR code people can scan</li>

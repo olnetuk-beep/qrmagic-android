@@ -30,6 +30,7 @@ public class HomeActivity extends Activity {
                 v -> Ui.website(this, "/")));
         c.addView(Ui.button(this, "Business card maker", false,
                 v -> Ui.website(this, "/business-card")));
+        c.addView(Ui.button(this, "ID cards", false, v -> Ui.website(this, "/id-cards")));
         c.addView(Ui.button(this, "Privacy policy", false, v -> Ui.website(this, "/privacy")));
 
         if (savedInstanceState == null && "scan".equals(getIntent().getStringExtra("action"))) {

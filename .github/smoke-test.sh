@@ -37,6 +37,9 @@ adb shell pm grant $P android.permission.CAMERA
 home; tap "Scan a QR code"; shot 5-scanner
 home
 tap "Logo QR codes and dynamic codes"; sleep 8; shot 6-website
+home; tap "ID cards"; sleep 10; shot 7-id-cards
+adb shell input swipe 500 1700 500 700 600; shot 8-id-card-sample
+adb shell input swipe 500 1700 500 900 600; shot 9-id-card-more
 adb logcat -d -b crash > shots/crash.txt
 if grep -q "$P" shots/crash.txt; then cat shots/crash.txt; exit 1; fi
 echo "No crashes"
