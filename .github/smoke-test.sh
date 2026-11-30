@@ -30,14 +30,12 @@ for n in re.findall(r"<node [^>]*>", sys.stdin.read()):
 adb shell am start -W -n $P/.HomeActivity; shot 1-home
 adb shell "am start -W -n $P/.CreateActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT qrmagic.co.uk"; shot 2-create
 tap "Use as My card"; shot 3-my-card
-adb shell input keyevent BACK; adb shell input keyevent BACK
-adb shell am start -W -n $P/.HomeActivity
-tap "History"; shot 4-history
-adb shell input keyevent BACK
-sleep 2
+# Restart on the start screen; timed BACK presses can be dropped on a slow emulator.
+home() { adb shell am start -W -S -n $P/.HomeActivity; sleep 3; }
+home; tap "History"; shot 4-history
 adb shell pm grant $P android.permission.CAMERA
-tap "Scan a QR code"; shot 5-scanner
-adb shell input keyevent BACK; sleep 2
+home; tap "Scan a QR code"; shot 5-scanner
+home
 tap "Logo QR codes and dynamic codes"; sleep 8; shot 6-website
 adb logcat -d -b crash > shots/crash.txt
 if grep -q "$P" shots/crash.txt; then cat shots/crash.txt; exit 1; fi
