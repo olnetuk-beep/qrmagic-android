@@ -27,10 +27,10 @@ final class QrContent {
     }
 
     private static String escapeWifi(String s) {
-        return s.replaceAll("([\\\;,:\"])", "\\\\$1");
+        return s.replaceAll("([\\\\;,:\"])", "\\\\$1");
     }
 
     private static String escapeCard(String s) {
-        return s.replaceAll("([\\\;,])", "\\\\$1").replaceAll("\r?\n", "\\\\n");
+        return s.replaceAll("([\\\\;,])", "\\\\$1").replaceAll("\r?\n", "\\\\n");
     }
 }
