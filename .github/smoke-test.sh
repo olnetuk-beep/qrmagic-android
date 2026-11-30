@@ -8,7 +8,7 @@ shot() { sleep 4; adb exec-out screencap -p > "shots/$1.png"; }
 # Prints small copies of the screenshots into the log.
 dump() {
   for f in shots/*.png; do
-    convert "$f" -resize 360x -quality 60 shot.jpg && echo "SHOT $(basename "$f" .png) $(base64 -w0 shot.jpg)"
+    convert "$f" -quality 90 shot.jpg && echo "SHOT $(basename "$f" .png) $(base64 -w0 shot.jpg)"
   done
 }
 trap dump EXIT
