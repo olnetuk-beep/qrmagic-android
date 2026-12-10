@@ -204,15 +204,17 @@ final class Ui {
 
     /** Opens a page of qrmagic.co.uk in the full-screen web view of the site. */
     static void website(Context c, String path) {
+        // Tells the site where the app came from: Google Play installs hide tip and payment links (Play's rules)
+        String from = Updater.available(c) ? "android" : "play";
+        String url = "https://qrmagic.co.uk" + path + (path.contains("?") ? "&" : "?") + "app=" + from;
         if (isTv(c)) {
             // TVs have no Chrome, and their own browser uses a mouse pointer: use the app's viewer
-            String url = "https://qrmagic.co.uk" + path + (path.contains("?") ? "&" : "?") + "app=android";
             c.startActivity(new Intent(c, WebActivity.class).putExtra(WebActivity.URL, url));
             return;
         }
         c.startActivity(new Intent(c, LauncherActivity.class)
                 .setAction(Intent.ACTION_VIEW)
-                .setData(Uri.parse("https://qrmagic.co.uk" + path)));
+                .setData(Uri.parse(url)));
     }
 
     /** Fire TV, Android TV and Google TV: worked with a remote, not by touch. */
