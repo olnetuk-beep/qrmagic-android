@@ -55,11 +55,7 @@ public class WebActivity extends Activity {
                 if ("qrmagic.co.uk".equals(u.getHost()) || "www.qrmagic.co.uk".equals(u.getHost())) {
                     return false; // stays in the app
                 }
-                try { // anything else (email, phone, other sites) opens outside the app
-                    startActivity(new Intent(Intent.ACTION_VIEW, u));
-                } catch (ActivityNotFoundException e) {
-                    Ui.toast(WebActivity.this, "No app on this device can open that link");
-                }
+                Ui.view(WebActivity.this, u); // anything else (email, phone, other sites) opens outside the app
                 return true;
             }
 

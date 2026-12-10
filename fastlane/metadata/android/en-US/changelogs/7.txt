@@ -1,0 +1,1 @@
+On Fire TV, outside links such as Buy me a coffee open in Silk Browser, even if another app has made itself the default for web links.

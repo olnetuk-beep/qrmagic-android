@@ -194,11 +194,39 @@ final class Ui {
         }
     }
 
+    private static final String SILK = "com.amazon.cloud9"; // Amazon's own browser on Fire TV
+
+    /**
+     * Opens a link outside the app. On TVs, web links go to a real browser: other apps (video players,
+     * for example) can make themselves the default for every web link, and would open it instead.
+     */
     static void view(Context c, Uri uri) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        if (!(c instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        String scheme = uri.getScheme();
+        boolean web = "http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme);
         try {
-            c.startActivity(new Intent(Intent.ACTION_VIEW, uri));
+            if (web && isTv(c)) {
+                if (installed(c, SILK)) {
+                    intent.setPackage(SILK);
+                    c.startActivity(intent);
+                } else {
+                    c.startActivity(Intent.createChooser(intent, "Open with"));
+                }
+            } else {
+                c.startActivity(intent);
+            }
         } catch (ActivityNotFoundException | SecurityException e) {
             toast(c, "No app can open this");
+        }
+    }
+
+    private static boolean installed(Context c, String pkg) {
+        try {
+            c.getPackageManager().getPackageInfo(pkg, 0);
+            return true;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return false;
         }
     }
 
