@@ -44,6 +44,7 @@ final class Ui {
     static final int ORANGE = 0xFFF26B1D;
     static final int PANEL = 0xFF1A2238;
     static final int MUTED = 0xFFB4BCD0;
+    static final int BACKGROUND = 0xFF0B1020;
 
     private Ui() {}
 
@@ -203,8 +204,25 @@ final class Ui {
 
     /** Opens a page of qrmagic.co.uk in the full-screen web view of the site. */
     static void website(Context c, String path) {
+        if (isTv(c)) {
+            // TVs have no Chrome, and their own browser uses a mouse pointer: use the app's viewer
+            String url = "https://qrmagic.co.uk" + path + (path.contains("?") ? "&" : "?") + "app=android";
+            c.startActivity(new Intent(c, WebActivity.class).putExtra(WebActivity.URL, url));
+            return;
+        }
         c.startActivity(new Intent(c, LauncherActivity.class)
                 .setAction(Intent.ACTION_VIEW)
                 .setData(Uri.parse("https://qrmagic.co.uk" + path)));
+    }
+
+    /** Fire TV, Android TV and Google TV: worked with a remote, not by touch. */
+    static boolean isTv(Context c) {
+        android.app.UiModeManager ui = (android.app.UiModeManager) c.getSystemService(Context.UI_MODE_SERVICE);
+        if (ui != null && ui.getCurrentModeType() == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION) {
+            return true;
+        }
+        android.content.pm.PackageManager pm = c.getPackageManager();
+        return pm.hasSystemFeature("amazon.hardware.fire_tv")
+                || pm.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK);
     }
 }

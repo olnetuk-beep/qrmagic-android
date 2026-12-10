@@ -16,6 +16,7 @@ public class HomeActivity extends Activity {
         super.onCreate(savedInstanceState);
         LinearLayout c = Ui.screen(this, "QR MAGIC");
         c.addView(Ui.text(this, "Scan, make and keep QR codes on your phone", 15, Ui.MUTED));
+        c.addView(Ui.button(this, "Open full QR MAGIC", true, v -> Ui.website(this, "/")));
 
         c.addView(Ui.text(this, "On your phone (works offline)", 14, Ui.ORANGE));
         c.addView(Ui.button(this, "Scan a QR code", true, v -> scan()));
@@ -25,13 +26,17 @@ public class HomeActivity extends Activity {
         c.addView(Ui.button(this, "My card", false, v -> open(MyCardActivity.class)));
         c.addView(Ui.button(this, "History", false, v -> open(HistoryActivity.class)));
 
-        c.addView(Ui.text(this, "Online at qrmagic.co.uk", 14, Ui.ORANGE));
+        c.addView(Ui.text(this, "Go straight to", 14, Ui.ORANGE));
         c.addView(Ui.button(this, "Logo QR codes and dynamic codes", false,
                 v -> Ui.website(this, "/")));
         c.addView(Ui.button(this, "Business card maker", false,
                 v -> Ui.website(this, "/business-card")));
         c.addView(Ui.button(this, "ID cards", false, v -> Ui.website(this, "/id-cards")));
         c.addView(Ui.button(this, "Privacy policy", false, v -> Ui.website(this, "/privacy")));
+        if (Updater.available(this)) {
+            c.addView(Ui.button(this, "Check for updates", false, v -> Updater.checkNow(this)));
+            Updater.checkOnStart(this);
+        }
 
         if (savedInstanceState == null && "scan".equals(getIntent().getStringExtra("action"))) {
             scan();

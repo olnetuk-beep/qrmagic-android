@@ -1,0 +1,1 @@
+Open full QR MAGIC is now the first button. On Fire TV and Android TV the website opens in the app and works with the remote's arrow keys. The app checks olnet.co.uk for updates (not when installed from Google Play).
