@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -92,10 +93,7 @@ final class Ui {
         b.setAllCaps(false);
         b.setTextSize(17);
         b.setTextColor(0xFFFFFFFF);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(primary ? ORANGE : PANEL);
-        bg.setCornerRadius(dp(c, 12));
-        b.setBackground(bg);
+        b.setBackground(buttonBackground(c, primary ? ORANGE : PANEL));
         b.setPadding(dp(c, 12), dp(c, 14), dp(c, 12), dp(c, 14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -103,6 +101,22 @@ final class Ui {
         b.setLayoutParams(lp);
         b.setOnClickListener(onClick);
         return b;
+    }
+
+    // A white edge shows which button is selected when using a TV remote or keyboard (Fire TV, Android TV).
+    // On a touch screen nothing changes, because touching a button doesn't select it.
+    static StateListDrawable buttonBackground(Context c, int fill) {
+        GradientDrawable normal = new GradientDrawable();
+        normal.setColor(fill);
+        normal.setCornerRadius(dp(c, 12));
+        GradientDrawable selected = new GradientDrawable();
+        selected.setColor(fill);
+        selected.setCornerRadius(dp(c, 12));
+        selected.setStroke(dp(c, 4), 0xFFFFFFFF);
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[] {android.R.attr.state_focused}, selected);
+        states.addState(new int[] {}, normal);
+        return states;
     }
 
     static void toast(Context c, String s) {
