@@ -1,0 +1,1 @@
+New in the app: scan QR codes with the camera or from a picture, make QR codes offline, keep a history, show your card full-screen without a signal, and open ID cards from the start screen.
